@@ -8,6 +8,26 @@ copy, new pages and a stronger search-engine setup. Preview it with
 is `py tools/v2/build.py` (page bodies in `tools/v2/pages/`, shared shell
 and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
 
+### Owner feedback round 1 (2026-09-17)
+- Buttons: soft champagne (#E9DCBE) instead of gold; the small line over
+  hero photos is soft white. Owner may still switch to cream.
+- Home description uses the owner's own tagline ("From cocktail hour to
+  upbeat rock 'n' roll, Reagan's savory voice…"). "One musician, a full
+  sound" and every "sounds like a band" claim removed site-wide.
+- Numbers: 400+ events, 17+ years (performing since 2009). Best of Zola 2024 kept.
+- Positioning: easy to work with, professional, "once you book me, the music
+  is taken care of". Voice and one guitar; compared to Jack Johnson, John
+  Mayer, Jason Mraz, Amos Lee. Boot Barn grand openings named on the
+  corporate page.
+- About page rewritten with the owner's story (Stone Soup in Landrum,
+  Clemson, RLM since 2021, Greer, Natalie and Beckett, climbing, CrossFit,
+  Gateway City Church).
+- New FAQs: "Can you play our reception, or do we need a DJ?" and "What
+  happens during your breaks?" (same-style playlist). Song FAQ: one or two
+  songs learned free for weddings, then a fee; never guaranteed.
+- Removed claims the owner had not made: one event per day (the gig log
+  shows two in a day), a looper pedal, a first-dance preview.
+
 ### Design
 - New look: Fraunces (serif headlines) + Inter (text), cream / deep green /
   gold palette, full-bleed photo heroes with the header floating over them,

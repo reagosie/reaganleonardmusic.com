@@ -17,7 +17,7 @@
   --cream: #F6F1E8; --cream-2: #ECE4D4; --white: #FFFFFF;
   --ink: #23261F; --muted: #5F6258; --line: rgba(35, 38, 31, .13);
   --green: #2F4A3E; --green-deep: #1E332A; --green-soft: #E2E9E2;
-  --gold: #C9A860; --gold-deep: #A37F38; --gold-soft: #F4EAD3;
+  --gold: #C9A860; --gold-deep: #A37F38; --gold-soft: #F4EAD3; --champagne: #E9DCBE;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --container: 1180px; --gutter: clamp(18px, 4vw, 40px);
@@ -45,7 +45,7 @@ strong { font-weight: 600; }
 
 /* ---------- type ---------- */
 .eyebrow { font: 600 12px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 14px; }
-.eyebrow--light { color: var(--gold); }
+.eyebrow--light { color: rgba(255, 255, 255, .8); }
 .h1 { font-size: clamp(38px, 6vw, 72px); }
 .h2 { font-size: clamp(30px, 4.2vw, 48px); margin-bottom: 18px; }
 .h3 { font-size: clamp(22px, 2.4vw, 28px); }
@@ -67,8 +67,8 @@ strong { font-weight: 600; }
   font: 600 15px/1 var(--font-body); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
   transition: background .2s, color .2s, border-color .2s, transform .2s; }
 .btn:hover { transform: translateY(-1px); }
-.btn--gold { background: var(--gold); color: var(--ink); }
-.btn--gold:hover { background: var(--gold-deep); color: #fff; }
+.btn--gold { background: var(--champagne); color: var(--green-deep); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
+.btn--gold:hover { background: var(--cream); color: var(--green-deep); }
 .btn--green { background: var(--green); color: #fff; }
 .btn--green:hover { background: var(--green-deep); color: #fff; }
 .btn--ghost { border-color: rgba(255, 255, 255, .75); color: #fff; }
