@@ -66,7 +66,7 @@
     var chips = Array.prototype.slice.call(songs.querySelectorAll(".chip[data-genre]"));
     var clearChips = songs.querySelector(".chip--clear");
     var clearSearch = songs.querySelector(".songs__clear");
-    var total = songs.querySelectorAll(".songs__list li").length;
+    var allLabel = countEl.textContent;   // "250+ songs", written by the build
     var selected = {};
     function filterSongs() {
       var q = songSearch.value.trim().toLowerCase();
@@ -84,7 +84,7 @@
         shown += visible;
       });
       songs.classList.toggle("songs--empty", shown === 0);
-      countEl.textContent = (q || anyGenre) ? shown + " of " + total + " songs" : total + " songs";
+      countEl.textContent = (q || anyGenre) ? "Showing " + shown + (shown === 1 ? " song" : " songs") : allLabel;
       if (clearChips) clearChips.hidden = !anyGenre;
       if (clearSearch) clearSearch.hidden = !q;
     }
@@ -107,7 +107,14 @@
       songSearch.focus();
     });
     songSearch.addEventListener("input", filterSongs);
+    // /song-list?genre=country (or country,folk) arrives with those genres already selected
+    var wanted = (new URLSearchParams(location.search).get("genre") || "").split(",").filter(Boolean);
+    wanted.forEach(function (g) {
+      var chip = songs.querySelector('.chip[data-genre="genre-' + g.replace(/[^a-z0-9-]/gi, "") + '"]');
+      if (chip) { selected[chip.getAttribute("data-genre")] = true; chip.setAttribute("aria-pressed", "true"); }
+    });
     filterSongs();
+    if (Object.keys(selected).length) songs.scrollIntoView({ block: "start" });
   }
 
   /* 5. lightbox */

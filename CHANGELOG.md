@@ -28,6 +28,19 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
 - Removed claims the owner had not made: one event per day (the gig log
   shows two in a day), a looper pedal, a first-dance preview.
 
+### Owner feedback, home page (2026-09-21)
+- Brand green #142E14 everywhere (hover #275927), as in version 1.1.
+- Hero: service-area line in bold spaced capitals with a white map pin.
+- Owner's wording for "What I play", "Meet Reagan", and the three booking steps.
+- Promo reel described correctly: a studio-recorded sampling of genres (it
+  had been called live footage from real events, here and on /welcome).
+- Song count shown as "250+" everywhere (SONG_CLAIM in build.py steps up in
+  50s as the list grows). Genre pills on the home page open the song list
+  with that genre already selected (/song-list?genre=country).
+- Client logos scroll continuously again, full colour, on a white band.
+  Added Biltmore (official wordmark, recoloured dark) and The Omni Grove
+  Park Inn (official black logo). SVG logos live in tools/v2/logos/.
+
 ### Design
 - New look: Fraunces (serif headlines) + Inter (text), cream / deep green /
   gold palette, full-bleed photo heroes with the header floating over them,

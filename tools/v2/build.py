@@ -44,6 +44,8 @@ MOBILE_EXTRA = [("/about", "About Reagan"), ("/service-area", "Where I Play"), (
 REVIEWS = json.load(io.open(os.path.join(V1, "assets", "data", "reviews.json"), encoding="utf-8"))
 SONGS = json.load(io.open(os.path.join(ROOT, "tools", "song-list.json"), encoding="utf-8"))
 SONG_TOTAL = sum(len(g["songs"]) for g in SONGS)
+# What the site says about the size of the list: a round "250+", stepping up in 50s as the list grows.
+SONG_CLAIM = f"{max(250, SONG_TOTAL // 50 * 50)}+"
 
 # Frequently asked questions: one list feeds the FAQ page, the FAQPage
 # structured data, and the short question blocks on other pages.
@@ -53,7 +55,7 @@ FAQ = [
  ("events", "What kinds of events do you play?",
   "Weddings (ceremony, cocktail hour and reception), corporate events, and private parties such as rehearsal dinners, birthdays, anniversaries, engagement parties and holiday parties. If your event needs live acoustic music and the date is free, the answer is almost certainly yes."),
  ("songs", "Can you play our song?",
-  f"Probably. The current <a href=\"/song-list\">song list</a> has {SONG_TOTAL} songs across ten genres. For weddings I learn one or two requests at no charge, given enough notice before the date; beyond that there is a small fee per song. The list is always growing, so if you have a special request, just ask me. I can probably learn it but if I don't think I can do it justice, I will be honest and straightforward with you about that. I would rather say no than play your song badly on your wedding day. If a song really needs two guitars, I can sometimes record the second part in advance and play over it."),
+  f"Probably. The current <a href=\"/song-list\">song list</a> has {SONG_CLAIM} songs across ten genres. For weddings I learn one or two requests at no charge, given enough notice before the date; beyond that there is a small fee per song. The list is always growing, so if you have a special request, just ask me. I can probably learn it but if I don't think I can do it justice, I will be honest and straightforward with you about that. I would rather say no than play your song badly on your wedding day. If a song really needs two guitars, I can sometimes record the second part in advance and play over it."),
  ("equipment", "Do you bring your own sound equipment?",
   "Yes. All I need is a power outlet or an extension cord nearby. My setup is a Bose L1 Compact sound system, a microphone and stand, and all the cables, and it fills indoor and outdoor venues of up to 500 guests. I play a Takamine acoustic guitar."),
  ("travel", "How far will you travel?",
@@ -210,7 +212,8 @@ def songs_block():
 
 
 def genre_chips():
-    return "".join(f'<li>{html.escape(g["genre"])}</li>' for g in SONGS)
+    """Genre pills on the home page; each opens the song list filtered to that genre (/song-list?genre=country)."""
+    return "".join(f'<li><a href="/song-list?genre={slug(g["genre"])}">{html.escape(g["genre"])}</a></li>' for g in SONGS)
 
 
 GALLERY = [  # (base, variant, alt, tall?)
@@ -245,24 +248,37 @@ def gallery_block():
     return '<div class="gallery">' + "".join(out) + "</div>"
 
 
-LOGOS = [("logo-boot-barn", "Boot Barn"), ("logo-reids", "Reid's"), ("logo-toyota", "Toyota"), ("logo-maa", "MAA"),
+LOGOS = [("logo-boot-barn", "Boot Barn"), ("logo-biltmore", "Biltmore"), ("logo-grove-park-inn", "The Omni Grove Park Inn"), ("logo-reids", "Reid's"), ("logo-toyota", "Toyota"), ("logo-maa", "MAA"),
          ("logo-greystar", "Greystar"), ("logo-td-synnex", "TD SYNNEX"), ("logo-palmetto-moon", "Palmetto Moon"),
          ("logo-grubb-properties", "Grubb Properties"), ("logo-ushja", "USHJA"), ("logo-southwood-realty", "Southwood Realty"),
          ("logo-willow-bridge", "Willow Bridge"), ("logo-sesblc", "SESBLC"), ("logo-steeples-city-club", "Steeples City Club"),
          ("logo-carolina-golf-club", "Carolina Golf Club")]
 
 
+LOGO_DIR = os.path.join(ROOT, "tools", "v2", "logos")   # extra logos for 2.0 only, as SVG files
+
+
 def logos_block():
+    """Scrolling strip of client logos, like version 1.1. The set is written twice
+    and the track slides left by exactly one set, so the loop has no gap. The
+    second copy is hidden from screen readers."""
     items = []
     for base, alt in LOGOS:
+        if os.path.exists(os.path.join(LOGO_DIR, base + ".svg")):
+            items.append(f'<img src="/assets/img/{base}.svg" alt="{html.escape(alt)}" loading="lazy" decoding="async">')
+            continue
         crops = image_files(base)["crops"]
         if not crops:
             problems.append(f"missing logo {base}"); continue
         w, h = crops[0]
-        items.append(f'<img src="/assets/img/{base}-{w}x{h}.png" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">'
-                     if os.path.exists(os.path.join(IMG, f"{base}-{w}x{h}.png")) else
-                     f'<img src="/assets/img/{base}-{w}x{h}.jpg" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">')
-    return '<div class="logos">' + "".join(items) + "</div>"
+        ext = "png" if os.path.exists(os.path.join(IMG, f"{base}-{w}x{h}.png")) else "jpg"
+        items.append(f'<img src="/assets/img/{base}-{w}x{h}.{ext}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">')
+    one = "".join(items)
+    copy = one.replace(' alt="', ' alt="" data-alt="')   # second set: decorative only
+    return ('<div class="logos"><div class="logos__track">'
+            f'<div class="logos__set">{one}</div>'
+            f'<div class="logos__set" aria-hidden="true">{copy}</div>'
+            '</div></div>')
 
 
 def video_block(vid, title):
@@ -480,7 +496,7 @@ def expand(body, path):
     simple = {
         "review_claim": f'<span data-review-claim>{claim}</span>',
         "review_count": f'<span data-review-count>{count}</span>',
-        "song_count": str(SONG_TOTAL),
+        "song_count": SONG_CLAIM,
         "songs": groups, "song_chips": chips, "genre_chips": genre_chips(),
         "gallery": gallery_block(), "logos": logos_block(), "reviews_all": reviews_wall(),
         "form": form_section(), "cta": cta_band(), "phone": PHONE, "phone_tel": PHONE_TEL, "email": EMAIL,
@@ -605,6 +621,9 @@ def copy_shared():
     fdir = os.path.join(ROOT, "tools", "v2", "fonts")
     for f in os.listdir(fdir):
         shutil.copy2(os.path.join(fdir, f), os.path.join(OUT, "assets", "fonts", f))
+    # 2.0-only logos
+    for f in os.listdir(LOGO_DIR):
+        shutil.copy2(os.path.join(LOGO_DIR, f), os.path.join(OUT, "assets", "img", f))
 
 
 def main():

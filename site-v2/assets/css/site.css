@@ -154,6 +154,9 @@ strong { font-weight: 600; }
 .section--green { background: var(--green-deep); color: #fff; }
 .section--green .eyebrow { color: var(--gold); }
 .section--green a { color: #fff; }
+.section--green .btn--gold, .cta-band .btn--gold { color: var(--green-deep); }   /* dark text on the champagne button */
+.ink { color: var(--ink); }
+.songs { scroll-margin-top: calc(var(--header-h) + 16px); }   /* arriving from a genre pill: list starts below the fixed header */
 .section--green .lede { color: rgba(255, 255, 255, .82); }
 .section--green .h2 { color: #fff; }
 .section__cta { margin-top: clamp(32px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -234,9 +237,20 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .rating-badge .review__stars { font-size: 20px; }
 
 /* ---------- logos ---------- */
-.logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 48px; }
-.logos img { height: 44px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1); opacity: .62; transition: filter .2s, opacity .2s; }
-.logos img:hover { filter: none; opacity: 1; }
+/* client logos: a continuously scrolling strip, full colour (like version 1.1) */
+.logos { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.logos__track { display: flex; width: max-content; animation: logos-scroll 55s linear infinite; }
+.logos:hover .logos__track { animation-play-state: paused; }
+.logos__set { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
+.logos img { height: 64px; width: auto; max-width: 240px; object-fit: contain; }
+@keyframes logos-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .logos img { height: 48px; max-width: 140px; } .logos__set { gap: 40px; padding-right: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  .logos { -webkit-mask-image: none; mask-image: none; }
+  .logos__track { animation: none; width: auto; }
+  .logos__set { flex-wrap: wrap; justify-content: center; gap: 28px 48px; padding: 0; }
+  .logos__set[aria-hidden] { display: none; }
+}
 @media (max-width: 600px) { .logos { gap: 20px 28px; } .logos img { height: 34px; max-width: 120px; } }
 
 /* ---------- timeline (wedding day) ---------- */
@@ -298,7 +312,8 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .songs__empty { display: none; margin-top: 32px; padding: 24px 28px; background: var(--white); border-radius: var(--radius-sm); }
 .songs--empty .songs__empty { display: block; }
 .genre-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.genre-list li { padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); font-size: 14px; }
+.genre-list a { display: block; padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); font-size: 14px; color: #fff; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+.genre-list a:hover, .genre-list a:focus-visible { background: var(--champagne); border-color: var(--champagne); color: var(--green-deep); }
 
 /* ---------- gallery & lightbox ---------- */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 240px; grid-auto-flow: dense; gap: 14px; }
