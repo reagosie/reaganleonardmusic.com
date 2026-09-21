@@ -124,6 +124,10 @@ strong { font-weight: 600; }
 .hero__title { font-size: clamp(40px, 6.4vw, 78px); line-height: 1.02; max-width: 15ch; margin: 0 0 22px; text-wrap: balance; }
 .hero--page .hero__title { font-size: clamp(34px, 5vw, 60px); }
 .hero__lede { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; max-width: 58ch; opacity: .94; margin-bottom: 30px; }
+/* service-area line under the description; never larger than the description */
+.hero__lede:has(+ .hero__based) { margin-bottom: 12px; }
+.hero__based { font-size: 14px; line-height: 1.6; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 30px; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.hero__based::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -.2em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }   /* map pin, same white as the text */
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__meta { margin-top: 26px; font-size: 14px; opacity: .85; }
 
