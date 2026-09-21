@@ -457,7 +457,7 @@ def head_html(meta, path):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{og_img}">
-<meta name="theme-color" content="#1E332A">
+<meta name="theme-color" content="#142E14">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">

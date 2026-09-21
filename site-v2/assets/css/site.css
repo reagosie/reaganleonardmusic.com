@@ -16,13 +16,13 @@
 :root {
   --cream: #F6F1E8; --cream-2: #ECE4D4; --white: #FFFFFF;
   --ink: #23261F; --muted: #5F6258; --line: rgba(35, 38, 31, .13);
-  --green: #2F4A3E; --green-deep: #1E332A; --green-soft: #E2E9E2;
+  --green: #142E14; --green-deep: #142E14; --green-hover: #275927; --green-soft: #E3EBE3;   /* brand green, same as version 1.1 */
   --gold: #C9A860; --gold-deep: #A37F38; --gold-soft: #F4EAD3; --champagne: #E9DCBE;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --container: 1180px; --gutter: clamp(18px, 4vw, 40px);
   --radius: 18px; --radius-sm: 12px;
-  --shadow: 0 14px 40px rgba(30, 51, 42, .12);
+  --shadow: 0 14px 40px rgba(20, 46, 20, .12);
   --header-h: 84px;
 }
 
@@ -45,7 +45,7 @@ strong { font-weight: 600; }
 
 /* ---------- type ---------- */
 .eyebrow { font: 600 12px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 14px; }
-.eyebrow--light { color: rgba(255, 255, 255, .8); }
+.eyebrow--light { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }   /* full white, with a soft shadow so it reads on busy photos */
 .h1 { font-size: clamp(38px, 6vw, 72px); }
 .h2 { font-size: clamp(30px, 4.2vw, 48px); margin-bottom: 18px; }
 .h3 { font-size: clamp(22px, 2.4vw, 28px); }
@@ -70,7 +70,7 @@ strong { font-weight: 600; }
 .btn--gold { background: var(--champagne); color: var(--green-deep); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
 .btn--gold:hover { background: var(--cream); color: var(--green-deep); }
 .btn--green { background: var(--green); color: #fff; }
-.btn--green:hover { background: var(--green-deep); color: #fff; }
+.btn--green:hover { background: var(--green-hover); color: #fff; }
 .btn--ghost { border-color: rgba(255, 255, 255, .75); color: #fff; }
 .btn--ghost:hover { background: rgba(255, 255, 255, .12); }
 .btn--outline { border-color: var(--green); color: var(--green); background: transparent; }
@@ -269,7 +269,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .songs__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 20px; }
 .songs__searchbox { position: relative; flex: 1 1 320px; display: flex; }
 .songs__search { flex: 1 1 auto; width: 100%; padding: 16px 56px 16px 22px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); font: 16px var(--font-body); color: var(--ink); }
-.songs__search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(47, 74, 62, .12); }
+.songs__search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(20, 46, 20, .12); }
 .songs__search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 .songs__clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--gold-soft); color: var(--gold-deep); font-size: 22px; line-height: 1; cursor: pointer; }
 .songs__clear:hover { background: var(--gold); color: var(--ink); }
