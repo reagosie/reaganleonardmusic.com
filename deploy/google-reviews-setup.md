@@ -31,13 +31,33 @@ An API key is a long password that lets a program ask Google for data.
 4. Menu → **APIs & Services** → **Library**. Search for **Places API (New)**
    and click **Enable**. (Not the one called just "Places API"; that is the
    old version.)
-5. Menu → **APIs & Services** → **Credentials** → **Create credentials** →
-   **API key**. Copy the key somewhere safe for the next part.
-6. Click the new key to edit it, then lock it down:
-   - **Application restrictions**: None is fine (the key only lives on the
-     Hostinger server, never in a browser).
-   - **API restrictions**: choose **Restrict key** and tick only
-     **Places API (New)**. Save.
+5. Enabling the API creates a key for you and shows it in a popup. Copy it
+   somewhere safe for the next part. (If you did not get a key this way:
+   menu → **APIs & Services** → **Credentials** → **Create credentials** →
+   **API key**.)
+6. Google then forces you through a **Protect your API key** popup. You
+   cannot close it, so answer it like this:
+   - The **restriction type** dropdown lists Websites, IP addresses, Android
+     apps, iOS apps and API restriction. Choose **API restriction**.
+   - Tick only **Places API (New)**, then save.
+
+   Why API restriction and not the others: the key is used by PHP code on the
+   Hostinger server, not by a browser or an app. **Websites** would reject
+   every request, because that setting checks which web page a browser came
+   from and our server sends no web page. **IP addresses** would work, but
+   only if you pin the server's outgoing address, and on shared hosting that
+   address can change without warning and the job would quietly start
+   failing. **API restriction** is the setting that matters here: even if
+   someone got the key, it could only ask for place details, nothing else.
+
+   Optional, stricter: if you want the IP address restriction too, find the
+   server's outgoing address first. Put a file called `myip.php` in
+   `public_html` containing
+   `<?php echo file_get_contents('https://api.ipify.org');`, open
+   `https://reaganleonardmusic.com/myip.php`, note the address, then DELETE
+   the file. Add that address under **IP addresses**. If the reviews job
+   ever starts failing with "requests from this IP are blocked", this is the
+   first thing to check.
 
 ## Part 2: put the key on the server (about 5 minutes)
 
@@ -135,5 +155,7 @@ Google prices the request we make in the "Place Details Enterprise +
 Atmosphere" tier because it includes reviews. That tier has a free allowance
 of 1,000 requests per month; we make one. Above the allowance it would be
 $25 per 1,000 requests. So the expected bill is $0. Google still needs a
-billing account with a card on file. Keep the key restricted (Part 1, step 6)
-so nobody else can run up usage on it.
+billing account with a card on file. Keep the key restricted to Places API
+(New) (Part 1, step 6) so nobody else can run up usage on it. A spending
+limit is worth setting too: Billing → **Budgets & alerts** → a budget of a
+few dollars that emails you if anything ever starts costing money.
