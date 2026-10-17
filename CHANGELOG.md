@@ -41,6 +41,23 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
   Added Biltmore (official wordmark, recoloured dark) and The Omni Grove
   Park Inn (official black logo). SVG logos live in tools/v2/logos/.
 
+### Owner feedback, launch day (2026-10-17)
+- Reply time: every page now says "the same day, usually within an hour"
+  (the thank-you page says "I should reply the same day").
+- Booking order corrected everywhere: form, then a same-day reply to set up
+  a free 15-minute call, then an itemized quote, then contract and deposit.
+  Changed in the booking section beside every form, the "How do I book you?"
+  FAQ, the /pricing call to action and /service-area. (Quotes on first
+  contact only happen on The Bash, which the site does not describe.)
+- "Prefer to text? Same number. Based in Greer, SC." is now "Feel free to
+  text me at the number above if you prefer!"
+- Greer Community Ministries logo added to the scrolling logos (PNG; the
+  build now accepts PNG as well as SVG in tools/v2/logos/).
+- /wedding-show-form removed; the address redirects to /welcome.
+- 404 and thank-you pages: solid green header (white menu text was hard to
+  read on cream), larger "404" and "Thank you" lines, smaller thank-you
+  headline.
+
 ### Design
 - New look: Fraunces (serif headlines) + Inter (text), cream / deep green /
   gold palette, full-bleed photo heroes with the header floating over them,

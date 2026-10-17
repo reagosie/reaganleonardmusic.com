@@ -25,7 +25,8 @@ Finish the owner's feedback on version 2.0 and put 2.0 live the same day.
 ## Feedback so far (all applied, committed, not pushed)
 
 The owner reviews the site page by page, like a client with a web developer.
-He has reviewed **the home page only**. Rounds applied:
+He has reviewed **the home page, 404 and thank-you** (plus site-wide
+changes on 2026-10-17, see CHANGELOG.md). Rounds applied:
 
 1. Buttons are soft champagne `#E9DCBE`, not gold. He may still switch to
    cream. Gold stays for small headings such as "SONG LIST" and footer titles.
@@ -47,16 +48,11 @@ His personal details, numbers and preferences are in the memory file
 
 ## Open items
 
-1. **GCM logo.** Waiting on the owner to save Greer Community Ministries'
-   logo into Downloads (gcminc.org blocks automated downloads with a
-   captcha). Then add `logo-gcm.svg` to `tools/v2/logos/` and an entry in
-   `LOGOS` in `tools/v2/build.py`.
-2. **Reply time wording.** The home page now says he replies "that same day,
-   usually within an hour". Other 2.0 pages still say "usually within a day".
-   He has not said which he wants.
-3. **Version 1.1 still says 248 songs.** Only 2.0 says "250+". Moot once 2.0
+1. **Page review.** The owner wants to review every remaining 2.0 page
+   before launch (decided 2026-10-17).
+2. **Version 1.1 still says 248 songs.** Only 2.0 says "250+". Moot once 2.0
    is live.
-4. **The reviews cron job may not be running.** The live
+3. **The reviews cron job may not be running.** The live
    `assets/data/reviews.json` was last written 2026-09-23 by hand. A monthly
    job set for the 1st should have rewritten it on 2026-10-01. Check hPanel →
    Advanced → Cron Jobs (command, schedule, last run, any email output).
@@ -77,9 +73,9 @@ His personal details, numbers and preferences are in the memory file
    `assets.NNNN` folder from the previous upload; it is safe to delete once
    the live CSS matches the new file.
 5. Delete the version 1.1 pages that no longer exist: `corporate.html`,
-   `more-videos.html`, `preferred-vendors.html`. The 2.0 `.htaccess`
+   `more-videos.html`, `preferred-vendors.html`, `wedding-show-form.html`. The 2.0 `.htaccess`
    redirects those addresses, so they must not sit there as real files.
-6. Purge the CDN cache in hPanel, then check the live site (all 18 pages,
+6. Purge the CDN cache in hPanel, then check the live site (all 17 pages,
    the redirects, reviews.json, the version codes on the CSS and JS links).
 7. Resubmit `/sitemap.xml` in Google Search Console (14 pages) and request
    indexing for the new pages: /about, /reviews, /service-area,

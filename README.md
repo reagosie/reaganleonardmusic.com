@@ -127,7 +127,7 @@ see `verification/migration-verification-checklist.md`.
 
 | Service | What | Where |
 |---|---|---|
-| JotForm | booking request form `230255417493153`, wedding-show form `260106174629152` | footer, /welcome, /wedding-show-form |
+| JotForm | booking request form `230255417493153`, wedding-show form `260106174629152` (1.1 only; 2.0 drops /wedding-show-form) | footer, /welcome, /wedding-show-form |
 | Elfsight | Google Reviews carousel widget | /, /welcome |
 | Zola | "Best of Zola 2024" badge | footer |
 | YouTube | 6 embedded videos | /, /photos-videos, /more-videos, /welcome |

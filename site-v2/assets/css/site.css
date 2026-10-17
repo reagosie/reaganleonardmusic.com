@@ -424,3 +424,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .pill-list li { padding: 8px 14px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-deep); font-weight: 600; font-size: 14px; }
 .notice { background: var(--gold-soft); border-radius: var(--radius-sm); padding: 18px 22px; font-size: 15px; }
 .thanks { min-height: 60vh; display: grid; place-items: center; text-align: center; padding-top: var(--header-h); }
+.no-hero .site-header { background: var(--green-deep); }   /* pages with no photo at the top: white menu text needs the green behind it */
+.eyebrow--404 { font-size: 18px; }
+.eyebrow--thanks { font-size: 24px; }   /* twice the usual eyebrow */
+.h1--thanks { font-size: clamp(27px, 4.2vw, 50px); }   /* 30% smaller than .h1 */

@@ -13,6 +13,7 @@ RewriteRule ^corporate$ /corporate-events [R=301,L]
 RewriteRule ^more-videos$ /photos-videos [R=301,L]
 RewriteRule ^preferred-vendors$ / [R=301,L]
 RewriteRule ^booking$ /contact [R=301,L]
+RewriteRule ^wedding-show-form$ /welcome [R=301,L]
 
 # /page -> page.html
 RewriteCond %{REQUEST_FILENAME} !-d

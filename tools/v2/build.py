@@ -13,6 +13,7 @@ Run from the repo root:   py tools/v2/build.py
 Preview:                  py tools/serve.py --root site-v2 8081
 """
 import hashlib, html, io, json, os, re, shutil, sys
+from PIL import Image
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -71,7 +72,7 @@ FAQ = [
  ("ceremony", "What does ceremony music include?",
   "Up to 30 minutes of soft instrumental guitar while guests are seated, then your processional, any songs during the ceremony itself, and the recessional. You choose the songs; I will suggest options if you would like help."),
  ("booking", "How do I book you?",
-  "Send the availability form with your date, venue and event type. I reply personally, usually within a day, with a quote. We then have a free 15-minute call to plan your music. Once your contract is signed and your deposit is in, your date is locked in my calendar."),
+  "Send the availability form with your date, venue and event type. I reply personally the same day, usually within an hour, to set up a free 15-minute call about your event. After the call I send an itemized quote. Once you approve it, sign the contract and pay the deposit, your date is locked in my calendar."),
  ("solo", "Is it just you, or a band?",
   "Just me: my voice and one acoustic guitar through my own sound system. No band and no backing tracks. It is the right fit for a ceremony, cocktail hour, dinner or party where people want live music they can still talk over, with one person to book and a small footprint at the venue."),
  ("dj", "Can you play our reception, or do we need a DJ?",
@@ -248,14 +249,14 @@ def gallery_block():
     return '<div class="gallery">' + "".join(out) + "</div>"
 
 
-LOGOS = [("logo-boot-barn", "Boot Barn"), ("logo-biltmore", "Biltmore"), ("logo-grove-park-inn", "The Omni Grove Park Inn"), ("logo-reids", "Reid's"), ("logo-toyota", "Toyota"), ("logo-maa", "MAA"),
+LOGOS = [("logo-boot-barn", "Boot Barn"), ("logo-biltmore", "Biltmore"), ("logo-grove-park-inn", "The Omni Grove Park Inn"), ("logo-gcm", "Greer Community Ministries"), ("logo-reids", "Reid's"), ("logo-toyota", "Toyota"), ("logo-maa", "MAA"),
          ("logo-greystar", "Greystar"), ("logo-td-synnex", "TD SYNNEX"), ("logo-palmetto-moon", "Palmetto Moon"),
          ("logo-grubb-properties", "Grubb Properties"), ("logo-ushja", "USHJA"), ("logo-southwood-realty", "Southwood Realty"),
          ("logo-willow-bridge", "Willow Bridge"), ("logo-sesblc", "SESBLC"), ("logo-steeples-city-club", "Steeples City Club"),
          ("logo-carolina-golf-club", "Carolina Golf Club")]
 
 
-LOGO_DIR = os.path.join(ROOT, "tools", "v2", "logos")   # extra logos for 2.0 only, as SVG files
+LOGO_DIR = os.path.join(ROOT, "tools", "v2", "logos")   # extra logos for 2.0 only, as SVG (preferred) or PNG files
 
 
 def logos_block():
@@ -266,6 +267,11 @@ def logos_block():
     for base, alt in LOGOS:
         if os.path.exists(os.path.join(LOGO_DIR, base + ".svg")):
             items.append(f'<img src="/assets/img/{base}.svg" alt="{html.escape(alt)}" loading="lazy" decoding="async">')
+            continue
+        png = os.path.join(LOGO_DIR, base + ".png")
+        if os.path.exists(png):
+            with Image.open(png) as im: w, h = im.size
+            items.append(f'<img src="/assets/img/{base}.png" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">')
             continue
         crops = image_files(base)["crops"]
         if not crops:
@@ -289,8 +295,8 @@ def video_block(vid, title):
 
 
 def form_section(form_id=JOTFORM_MAIN, heading="Check my availability", intro=None):
-    intro = intro or ("Tell me about your event and I'll reply personally, usually within a day, with a quote and my availability. "
-                      "The form asks for the details I need to give you a real number, not a range.")
+    intro = intro or ("Tell me about your event and I'll reply personally the same day, usually within an hour, to set up a quick call. "
+                      "Once I know the details, I'll send you an itemized quote.")
     return f'''<section id="request-quote" class="section section--white booking-section">
   <div class="container booking">
     <div class="booking__side">
@@ -299,13 +305,14 @@ def form_section(form_id=JOTFORM_MAIN, heading="Check my availability", intro=No
       <p class="lede">{intro}</p>
       <ol class="next-steps">
         <li><strong>You send the form.</strong> Date, venue, event type and what you have in mind.</li>
-        <li><strong>I reply with a quote.</strong> Itemized, including any travel, usually within a day.</li>
-        <li><strong>We plan the music.</strong> A free 15-minute call, then your song list takes shape.</li>
+        <li><strong>I reply the same day.</strong> Usually within an hour, by text or email, to find a time to talk.</li>
+        <li><strong>We have a quick call.</strong> A free 15-minute call about your event, so I can make sure I'm the right fit and get the details right.</li>
+        <li><strong>I send your quote.</strong> Itemized, including any travel. Once you approve it, a signed contract and deposit hold your date.</li>
       </ol>
       <div class="contact-lines">
         <a href="tel:{PHONE_TEL}">{PHONE}</a>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
-        <p>Prefer to text? Same number. Based in Greer, SC.</p>
+        <p>Feel free to text me at the number above if you prefer!</p>
       </div>
     </div>
     <div class="booking__form">
@@ -568,6 +575,7 @@ RewriteRule ^corporate$ /corporate-events [R=301,L]
 RewriteRule ^more-videos$ /photos-videos [R=301,L]
 RewriteRule ^preferred-vendors$ / [R=301,L]
 RewriteRule ^booking$ /contact [R=301,L]
+RewriteRule ^wedding-show-form$ /welcome [R=301,L]
 
 # /page -> page.html
 RewriteCond %{REQUEST_FILENAME} !-d
