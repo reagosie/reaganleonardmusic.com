@@ -72,7 +72,7 @@ FAQ = [
  ("ceremony", "What does ceremony music include?",
   "Up to 30 minutes of soft instrumental guitar while guests are seated, then your processional, any songs during the ceremony itself, and the recessional. You choose the songs; I will suggest options if you would like help."),
  ("booking", "How do I book you?",
-  "Send the availability form with your date, venue and event type. I reply personally the same day, usually within an hour, to set up a free 15-minute call about your event. After the call I send an itemized quote. Once you approve it, sign the contract and pay the deposit, your date is locked in my calendar."),
+  "Send the availability form with your date, venue and event type. I reply personally the same day, usually within an hour, by text or email. If necessary, we set up a call to discuss details. Then I send an itemized quote. Once you approve it, I send over my contract. When I have the signed contract and your deposit, your date is officially in my calendar."),
  ("solo", "Is it just you, or a band?",
   "Just me: my voice and one acoustic guitar through my own sound system. No band and no backing tracks. It is the right fit for a ceremony, cocktail hour, dinner or party where people want live music they can still talk over, with one person to book and a small footprint at the venue."),
  ("dj", "Can you play our reception, or do we need a DJ?",
@@ -295,8 +295,8 @@ def video_block(vid, title):
 
 
 def form_section(form_id=JOTFORM_MAIN, heading="Check my availability", intro=None):
-    intro = intro or ("Tell me about your event and I'll reply personally the same day, usually within an hour, to set up a quick call. "
-                      "Once I know the details, I'll send you an itemized quote.")
+    intro = intro or ("Tell me about your event and I'll reply personally the same day, usually within an hour. "
+                      "Once I know the details, I'll send you a detailed quote.")
     return f'''<section id="request-quote" class="section section--white booking-section">
   <div class="container booking">
     <div class="booking__side">
@@ -304,10 +304,9 @@ def form_section(form_id=JOTFORM_MAIN, heading="Check my availability", intro=No
       <h2 class="h2">{html.escape(heading)}</h2>
       <p class="lede">{intro}</p>
       <ol class="next-steps">
-        <li><strong>You send the form.</strong> Date, venue, event type and what you have in mind.</li>
-        <li><strong>I reply the same day.</strong> Usually within an hour, by text or email, to find a time to talk.</li>
-        <li><strong>We have a quick call.</strong> A free 15-minute call about your event, so I can make sure I'm the right fit and get the details right.</li>
-        <li><strong>I send your quote.</strong> Itemized, including any travel. Once you approve it, a signed contract and deposit hold your date.</li>
+        <li><strong>You send the form</strong> with the date, venue, event type, and what you have in mind.</li>
+        <li><strong>I reply the same day,</strong> usually within an hour, by text or email. If necessary, we'll set up a call to discuss details further.</li>
+        <li><strong>I send you an itemized quote,</strong> including any travel fees. Once you approve it, I send over my contract for signature. When I have that along with the deposit, your date is officially in my calendar!</li>
       </ol>
       <div class="contact-lines">
         <a href="tel:{PHONE_TEL}">{PHONE}</a>

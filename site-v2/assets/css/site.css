@@ -131,9 +131,9 @@ strong { font-weight: 600; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__meta { margin-top: 26px; font-size: 14px; opacity: .85; }
 
-/* first screen: the photo stretches so the photo plus the proof bar fill the window exactly (/welcome) */
+/* first screen: the photo stretches so the photo plus the proof bar fill the window exactly (home, /welcome) */
 .first-screen { display: flex; flex-direction: column; min-height: 100svh; }
-.first-screen .hero { flex: 1; }
+.first-screen .hero { flex: 1; min-height: 0; }
 
 /* ---------- proof bar ---------- */
 .proof { background: var(--green-deep); color: #fff; }
