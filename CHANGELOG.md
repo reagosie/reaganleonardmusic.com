@@ -57,6 +57,16 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
 - Home and /welcome: the photo stretches so the photo and the green proof
   bar fill the first screen together. /welcome's "From $500" box is now
   "Best of Zola, 2024 award", like the home page.
+- Home and /welcome share one top line and headline ("Live acoustic music
+  for your wedding or event"); both reel buttons say "Watch promo reel".
+- Home: sound-system line and Tyler Childers in the bio; "What my clients
+  have told me"; service-area card wording (no-fee rule: within a 30-minute
+  drive one way) and Gastonia, Shelby, Concord added to Charlotte.
+- Cost FAQ (every page that shows it): "With a few exceptions,
+  performances start at $500."
+- Logo strip: heading "Brands I've partnered with" at full heading size;
+  logos 110px tall (were 64px; an old phone rule had them at 34px).
+- Space above and below every section cut by 25% on all pages.
 - 404 and thank-you pages: solid green header (white menu text was hard to
   read on cream), larger "404" and "Thank you" lines, smaller thank-you
   headline.

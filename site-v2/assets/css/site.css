@@ -150,8 +150,8 @@ strong { font-weight: 600; }
 }
 
 /* ---------- sections ---------- */
-.section { padding-block: clamp(64px, 9vw, 120px); }
-.section--tight { padding-block: clamp(40px, 6vw, 72px); }
+.section { padding-block: clamp(48px, 6.75vw, 90px); }   /* 2026-10-17: 25% less than before, owner's request */
+.section--tight { padding-block: clamp(30px, 4.5vw, 54px); }
 .section--white { background: var(--white); }
 .section--cream { background: var(--cream); }
 .section--cream-2 { background: var(--cream-2); }
@@ -246,16 +246,16 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .logos__track { display: flex; width: max-content; animation: logos-scroll 55s linear infinite; }
 .logos:hover .logos__track { animation-play-state: paused; }
 .logos__set { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
-.logos img { height: 64px; width: auto; max-width: 240px; object-fit: contain; }
+.logos img { height: 110px; width: auto; max-width: 280px; object-fit: contain; }   /* about the size version 1.1 showed */
+.logos-title { margin-bottom: clamp(24px, 3vw, 36px); }
 @keyframes logos-scroll { to { transform: translateX(-50%); } }
-@media (max-width: 640px) { .logos img { height: 48px; max-width: 140px; } .logos__set { gap: 40px; padding-right: 40px; } }
+@media (max-width: 640px) { .logos img { height: 72px; max-width: 180px; } .logos__set { gap: 40px; padding-right: 40px; } }
 @media (prefers-reduced-motion: reduce) {
   .logos { -webkit-mask-image: none; mask-image: none; }
   .logos__track { animation: none; width: auto; }
   .logos__set { flex-wrap: wrap; justify-content: center; gap: 28px 48px; padding: 0; }
   .logos__set[aria-hidden] { display: none; }
 }
-@media (max-width: 600px) { .logos { gap: 20px 28px; } .logos img { height: 34px; max-width: 120px; } }
 
 /* ---------- timeline (wedding day) ---------- */
 .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -359,7 +359,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .section--green .faq__item summary::after { color: var(--gold); }
 
 /* ---------- CTA band ---------- */
-.cta-band { background: var(--green-deep); color: #fff; text-align: center; padding-block: clamp(64px, 9vw, 120px);
+.cta-band { background: var(--green-deep); color: #fff; text-align: center; padding-block: clamp(48px, 6.75vw, 90px);
   background-image: radial-gradient(ellipse at 50% 120%, rgba(201, 168, 96, .25), transparent 60%); }
 .cta-band__title { font: italic 500 clamp(32px, 4.8vw, 58px)/1.06 var(--font-display); letter-spacing: -.02em; max-width: 18ch; margin: 0 auto 18px; text-wrap: balance; }
 .cta-band__sub { color: rgba(255, 255, 255, .8); max-width: 50ch; margin: 0 auto 32px; font-size: 17px; }
