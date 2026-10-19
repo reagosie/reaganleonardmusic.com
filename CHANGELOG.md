@@ -71,6 +71,11 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
 - Weddings hero: shorter headline ("Live acoustic music for your wedding
   day") and a darker shade on the left of the photo behind the text
   (.hero--shade-left; Weddings only).
+- Weddings: "(I am not a DJ!)". Each package's "Check my date" button
+  jumps to the form and fills in Event Type = Wedding and Additional
+  Details = the package name (JotForm prefill via the form address; field
+  names typeA17 and requestingInformation, set in JF_PREFILL in site.js).
+- Jumping to the booking form stops below the fixed header.
 - Logo strip no longer pauses on hover; the "FAQ: How do I book you?"
   answer links "availability form" to the form.
 - About: Tyler Childers in place of Johnny Cash. Corporate events: logo

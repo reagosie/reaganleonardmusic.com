@@ -166,6 +166,34 @@
     }, { rootMargin: "600px 0px" });
     embeds.forEach(function (el) { ew.observe(el); });
   } else { embeds.forEach(loadEmbed); }
+  /* "Check my date" on a wedding package: fill in the booking form's Event Type
+     (Wedding) and Additional Details (the package name). JotForm reads these from
+     the form address, using each field's name in the form builder. */
+  var JF_PREFILL = { eventType: "typeA17", details: "requestingInformation" };
+  function withParams(address, params) {   // spaces as %20: JotForm shows a "+" literally
+    var u = new URL(address);
+    Object.keys(params).forEach(function (k) { u.searchParams.delete(k); });
+    var extra = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    return u.toString() + (u.search ? "&" : "?") + extra;
+  }
+  $$("a[data-package]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var box = $(".form-frame[data-lazy-script]");
+      if (!box) return;   // no form on this page: the link goes to /contact as usual
+      var params = {}; params[JF_PREFILL.eventType] = "Wedding"; params[JF_PREFILL.details] = a.getAttribute("data-package");
+      (function apply(tries) {
+        var frame = box.querySelector('iframe[src*="jotform"]');
+        if (frame) {   // form already showing: reload it with the details filled in
+          frame.src = withParams(frame.src, params);
+        } else if (!box.getAttribute("data-lazy-loaded")) {   // form not loaded yet: load it now, with the details
+          box.setAttribute("data-lazy-script", withParams(box.getAttribute("data-lazy-script"), params));
+          loadEmbed(box);
+        } else if (tries < 40) {   // form is still loading: try again shortly
+          setTimeout(function () { apply(tries + 1); }, 250);
+        }
+      })(0);
+    });
+  });
   var JOTFORM_TOP = 8, JOTFORM_BANNER = 56;   // JotForm's blank top margin and promo footer, trimmed off (measured in the compact layout, iframe <= 760px)
   window.addEventListener("message", function (e) {
     if (typeof e.data !== "string" || e.data.indexOf("setHeight") === -1) return;
