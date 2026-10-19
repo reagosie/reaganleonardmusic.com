@@ -285,7 +285,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .package li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold); font-weight: 700; }
 .package .btn { margin-top: auto; align-self: flex-start; }
 .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-.rate { border-top: 2px solid var(--gold); padding-top: 18px; }
+.rate__label { font: 600 20px/1.25 var(--font-body); color: var(--ink); margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid var(--gold); }   /* name above the gold line */
 .rate p { margin: 0; color: var(--muted); font-size: 17px; }
 .rate .rate__value { font: 500 32px/1.1 var(--font-display); letter-spacing: -.01em; color: var(--ink); margin-bottom: 10px; }   /* ".rate" in front so the description size above does not shrink the price */
 .included { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 32px; }
