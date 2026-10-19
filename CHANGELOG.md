@@ -68,6 +68,11 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
   logos 110px tall (were 64px; an old phone rule had them at 34px).
 - Space above and below every section cut by 25%, then 15% more, on all
   pages. Home: 56px between "Read all the reviews" and the logo heading.
+- Weddings hero: shorter headline ("Live acoustic music for your wedding
+  day") and a darker shade on the left of the photo behind the text
+  (.hero--shade-left; Weddings only).
+- Logo strip no longer pauses on hover; the "FAQ: How do I book you?"
+  answer links "availability form" to the form.
 - About: Tyler Childers in place of Johnny Cash. Corporate events: logo
   heading matches the home page.
 - 404 and thank-you pages: solid green header (white menu text was hard to
