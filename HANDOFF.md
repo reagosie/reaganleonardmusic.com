@@ -25,7 +25,7 @@ Finish the owner's feedback on version 2.0 and put 2.0 live the same day.
 ## Feedback so far (all applied, committed, not pushed)
 
 The owner reviews the site page by page, like a client with a web developer.
-He has reviewed **the home page, 404 and thank-you** (plus site-wide
+He has reviewed **home, welcome, weddings, 404 and thank-you** (plus site-wide
 changes on 2026-10-17, see CHANGELOG.md). Rounds applied:
 
 1. Buttons are soft champagne `#E9DCBE`, not gold. He may still switch to

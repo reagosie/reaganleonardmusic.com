@@ -76,6 +76,11 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
   Details = the package name (JotForm prefill via the form address; field
   names typeA17 and requestingInformation, set in JF_PREFILL in site.js).
 - Jumping to the booking form stops below the fixed header.
+- Weddings: the form starts loading when the package cards come into view
+  (a first click had landed on an empty box for ~8 s while JotForm loaded);
+  every form box says "Loading the booking form…" until JotForm appears.
+  Song ideas: owner's wording; And I Love Her and Baby, I'm Yours replace
+  Ho Hey and Amazing Grace.
 - Logo strip no longer pauses on hover; the "FAQ: How do I book you?"
   answer links "availability form" to the form.
 - About: Tyler Childers in place of Johnny Cash. Corporate events: logo

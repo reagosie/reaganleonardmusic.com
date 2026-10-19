@@ -170,6 +170,15 @@
      (Wedding) and Additional Details (the package name). JotForm reads these from
      the form address, using each field's name in the form builder. */
   var JF_PREFILL = { eventType: "typeA17", details: "requestingInformation" };
+  // the package cards sit far above the form: start loading it once they come into view,
+  // so a click does not land on an empty form box while JotForm loads
+  var pkgButtons = $$("a[data-package]"), pkgForm = $(".form-frame[data-lazy-script]");
+  if (pkgButtons.length && pkgForm && "IntersectionObserver" in window) {
+    var pw = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { loadEmbed(pkgForm); pw.disconnect(); }
+    });
+    pkgButtons.forEach(function (b) { pw.observe(b); });
+  }
   function withParams(address, params) {   // spaces as %20: JotForm shows a "+" literally
     var u = new URL(address);
     Object.keys(params).forEach(function (k) { u.searchParams.delete(k); });
