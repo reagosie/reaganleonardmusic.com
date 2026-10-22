@@ -4,7 +4,7 @@
 
 A new site written from scratch, inspired by v1.1 but with new design, new
 copy, new pages and a stronger search-engine setup. Preview it with
-`py tools/serve.py --root site-v2 8081` → http://localhost:8081. The build
+`py tools/serve.py --root site-v2 8082` → http://localhost:8082. The build
 is `py tools/v2/build.py` (page bodies in `tools/v2/pages/`, shared shell
 and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
 
@@ -83,7 +83,25 @@ and data in `tools/v2/build.py`). Version 1.1 stays in `site/` untouched.
   Ho Hey and Amazing Grace.
 - Logo strip no longer pauses on hover; the "FAQ: How do I book you?"
   answer links "availability form" to the form.
-- About: Tyler Childers in place of Johnny Cash. Corporate events: logo
+- About: Tyler Childers in place of Johnny Cash.
+
+### Owner feedback, pricing, corporate and power (2026-10-19 to 2026-10-22)
+- Pricing: "Simple, upfront pricing" and the owner's intro. The four rates
+  have gold capital headings (Minimum fee, Performance fees, Travel fees,
+  Typical range) sized to the column; prices 32px (a CSS rule had shrunk
+  them to 15px), descriptions 17px; owner's wording for each. "$500
+  minimum". Worked examples: Charlotte "3 hours of music, 3.5 hour
+  round-trip travel", about $1,000; Asheville "about 2.5 hour round-trip
+  travel". The song-learning bullet removed from "What every booking comes
+  with" (two rows of four).
+- Corporate events: owner's wording for the intro, the solo-musician
+  paragraph, the event types played, "people's conversations", "December
+  dates go fast, so book early!", "My own sound system." Review not
+  finished.
+- Battery power: every "one outlet" line now adds that a portable battery
+  is available for a small fee (owner's wording). The equipment and outdoor
+  FAQ answers carry the owner's own battery wording (added by the owner and
+  committed in 29a8dc4 by mistake under an unrelated message). Corporate events: logo
   heading matches the home page.
 - 404 and thank-you pages: solid green header (white menu text was hard to
   read on cream), larger "404" and "Thank you" lines, smaller thank-you

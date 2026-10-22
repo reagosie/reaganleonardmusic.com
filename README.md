@@ -66,7 +66,9 @@ crops that placed images and gallery tiles use.
 
 Built by `py tools/v2/build.py` from `tools/v2/pages/*.html` (one body per
 page with a JSON `<!--meta-->` line) plus the shell, FAQ list and helpers in
-`tools/v2/build.py`. Preview: `py tools/serve.py --root site-v2 8081`. The
+`tools/v2/build.py`. Preview: `py tools/serve.py --root site-v2 8082` (port
+8081 is used by another app). Styles and scripts for 2.0 are edited directly
+in `site-v2/assets/`; page text never in `site-v2/*.html`. The
 build copies photos, `assets/data/reviews.json` and `refresh-reviews.php`
 from `site/`, so edit those in `site/` and rebuild. Version 1.1 in `site/`
 is untouched. Details in CHANGELOG.md.

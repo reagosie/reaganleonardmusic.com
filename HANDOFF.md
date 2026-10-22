@@ -1,4 +1,4 @@
-# Where this project stands (written 2026-10-17)
+# Where this project stands (updated 2026-10-22)
 
 A short briefing so a new Claude Code session can pick up without re-reading
 everything. Longer detail: README.md (how to edit and build), CHANGELOG.md
@@ -11,78 +11,193 @@ everything. Longer detail: README.md (how to edit and build), CHANGELOG.md
 - **Version 2.0** lives in `site-v2/` and is **not live**. It is a complete
   redesign, built by `py tools/v2/build.py` from `tools/v2/pages/*.html`.
   Preview: `py tools/serve.py --root site-v2 8082` → http://localhost:8082
-  (port 8081 is taken by the owner's Expo app).
+  (port 8081 is taken by the owner's Expo app). Start the preview at the
+  beginning of a session; the owner reviews in their own browser.
 
-Never edit `site-v2/*.html` by hand; edit the page files in `tools/v2/pages/`
-or `tools/v2/build.py`, then rebuild. After editing `site/assets/css/site.css`
-or `site/assets/js/site.js` (version 1.1 only) run `py tools/stamp-assets.py`.
-Never run `tools/generate-pages.py`.
+Where things live in 2.0:
 
-## Goal for the next session
+- Page text: `tools/v2/pages/<page>.html`. Never edit `site-v2/*.html`; the
+  build overwrites it. The build does not delete old output files: if a
+  page is removed, delete its `site-v2/` copy too.
+- Shared text (FAQ answers, booking section beside every form, header,
+  footer, logo list, redirects): `tools/v2/build.py`.
+- Styles and scripts: `site-v2/assets/css/site.css` and
+  `site-v2/assets/js/site.js`. These are hand-edited sources (not
+  generated); the build puts a fresh version code on their links itself.
+- Extra client logos for 2.0: `tools/v2/logos/` (SVG preferred, PNG works).
 
-Finish the owner's feedback on version 2.0 and put 2.0 live the same day.
+For version 1.1 only: after editing `site/assets/css/site.css` or
+`site/assets/js/site.js` run `py tools/stamp-assets.py`. Never run
+`tools/generate-pages.py`.
 
-## Feedback so far (all applied, committed, not pushed)
+## Goal
 
-The owner reviews the site page by page, like a client with a web developer.
-He has reviewed **home, welcome, weddings, pricing, 404 and thank-you** (plus site-wide
-changes on 2026-10-17, see CHANGELOG.md). Rounds applied:
+Finish the owner's page-by-page feedback on version 2.0, then put 2.0 live.
 
-1. Buttons are soft champagne `#E9DCBE`, not gold. He may still switch to
-   cream. Gold stays for small headings such as "SONG LIST" and footer titles.
-2. Brand green is `#142E14` everywhere, hover `#275927` (same as 1.1).
-3. Hero: his own tagline, plus a bold capitals line with a white map pin:
-   "Based in Greer, SC. Serving the Carolinas, Georgia, and Tennessee."
-4. His wording for "What I play", "Meet Reagan" and the three booking steps.
-5. Promo reel is described as a studio recording, not live footage.
-6. "250+ songs" everywhere; genre pills link to `/song-list?genre=country`.
-7. Client logos scroll continuously in full colour on a white band, with
-   Biltmore and The Omni Grove Park Inn added.
+## How the owner works
 
-Positioning rules he set (apply to any new copy): voice and one guitar only,
-no band comparison, no backing tracks, lead with "experienced and easy to
-work with", receptions only when small, he is not a DJ, never promise to
-learn a song. He is not a full-time musician and that stays off the site.
-His personal details, numbers and preferences are in the memory file
-`user-reagan-leonard.md`.
+- Reviews one page at a time, like a client with a web developer. Sends
+  exact replacement wording; use it word for word. For design questions,
+  render options (screenshots) and let them choose.
+- Not a developer. Write to them in plain language (see their CLAUDE.md).
+- Sometimes edits `tools/v2/pages/*.html` or `build.py` themselves. **Run
+  `git status` before changing anything, and commit only the files you
+  changed** (`git add <paths> site-v2`, not `git add -A`). On 2026-10-17 a
+  `git add -A` swept the owner's own FAQ edits into an unrelated commit
+  (29a8dc4).
+- Asks before every push. Commit locally after each change.
 
-## Open items
+## Review progress
 
-1. **Page review.** The owner wants to review every remaining 2.0 page
-   before launch (decided 2026-10-17).
-2. **Version 1.1 still says 248 songs.** Only 2.0 says "250+". Moot once 2.0
-   is live.
-3. **The reviews cron job may not be running.** The live
-   `assets/data/reviews.json` was last written 2026-09-23 by hand. A monthly
-   job set for the 1st should have rewritten it on 2026-10-01. Check hPanel →
-   Advanced → Cron Jobs (command, schedule, last run, any email output).
+Done: **home, welcome, weddings, pricing, 404, thank-you.**
+/wedding-show-form was deleted at the owner's request (redirects to /welcome).
+
+**In progress: corporate-events.** Applied so far: owner's wording for the
+intro and the solo-musician paragraph, "people's conversations", the list
+of event types, "December dates go fast, so book early!", "My own sound
+system." The owner had not said the page was finished.
+
+Not yet reviewed: private-parties, about, reviews, song-list,
+photos-videos, faq, contact, service-area, charlotte, asheville.
+
+Site-wide changes already made (owner's decisions; keep them):
+
+- Reply time everywhere: "the same day, usually within an hour"
+  (thank-you page: "I should reply the same day").
+- Booking order (booking section in build.py `form_section`, the "How do I
+  book you?" FAQ, /pricing, /service-area): form → same-day reply by text or
+  email, a call only if necessary → itemized quote → contract + deposit.
+  Quotes on first contact only happen on The Bash; the site does not
+  describe that.
+- Texting line beside the form: "Feel free to text me at the number above
+  if you prefer!"
+- Section spacing is 25% then 15% tighter than the first build.
+- Logo strip: heading "Brands I've partnered with" at h2 size, logos 110px
+  tall, never pauses on hover. GCM logo added (PNG).
+- Battery power: wherever the site says the venue needs one outlet, it now
+  adds that the owner can bring a portable battery for a small fee (owner's
+  wording, in brackets on most pages). Background: they own a Jackery
+  Explorer 300 that runs the sound system for a full event, but do not want
+  to be the "play anywhere" musician, so the outlet stays the default and
+  the battery costs extra. The two FAQ answers (equipment, outdoor) use
+  the owner's own battery wording and do not mention a fee.
+- "Up to 500 guests" for the Bose L1 Compact: the owner confirmed it is fine.
+
+## Questions waiting on the owner
+
+Ask these when the relevant page comes up; none block launch on their own.
+
+1. /asheville: "Most of my ceremonies are outside." This was inferred in
+   the first build, not stated by the owner. True?
+2. /pricing "What every booking comes with": "A planning call and a set
+   list built around your requests". The booking steps now say a call
+   happens only if necessary. Keep or reword?
+3. Charlotte drive time: home "Where I play" card and /service-area say
+   "About 90 minutes"; the /pricing example uses 3.5 hours round trip
+   (about 1 h 45 each way). Change to "About 90 minutes to 2 hours"?
+4. FAQ "holiday" answer says "Book early; December dates go first." The
+   corporate page now says "December dates go fast, so book early!" Match?
+5. Booking section intro says "a detailed quote"; step 3 says "an itemized
+   quote" (owner's wording). One word for both?
+6. Rehearsal dinner package button pre-fills Event Type "Wedding". Should
+   it be "Private Party"?
+7. FAQ battery answers do not mention the fee; every other place does.
+   Add it?
+8. Very wide logos (Biltmore, Omni) look shorter than the others because of
+   the 280px width cap. Raise it?
+9. /welcome shares the tighter section spacing although it was approved
+   before that change. Owner has not objected.
+10. The other facts inferred in the first build (CHANGELOG, "Facts I
+    inferred"): travel estimates per region on /service-area, "a signed
+    booking holds the date". Check them when those pages are reviewed.
+
+## Other open items
+
+1. **The reviews cron job may not be running.** The live
+   `assets/data/reviews.json` was last written 2026-09-23 by hand. The
+   monthly job should have rewritten it on 2026-10-01. The owner was asked
+   to check hPanel → Advanced → Cron Jobs (command, schedule, last run, any
+   email output); no answer yet.
+2. **Version 1.1 still says 248 songs.** Moot once 2.0 is live.
+
+## Things built this round worth knowing
+
+- **Package buttons pre-fill the form** (/weddings): each "Check my date"
+  has `data-package="Diamond Package"` etc. `site.js` (look for
+  `JF_PREFILL`) sets JotForm field `typeA17` (Event Type) to "Wedding" and
+  `requestingInformation` (Additional Details) to the package name, through
+  the form address. Spaces must be `%20`; JotForm shows a `+` literally.
+  The form starts loading when the package cards come into view, and every
+  form box says "Loading the booking form…" until JotForm appears. If the
+  owner re-creates those fields in JotForm, the field names change.
+- `.first-screen` (home, /welcome): photo + green proof bar fill exactly one
+  screen. Both pages share the same top line, headline and button text.
+- `.hero--shade-left` (/weddings only): darker shade on the left of a bright
+  photo; evenly darker on phones.
+- `.no-hero` body class (404, thank-you): solid green header on pages with
+  no photo at the top.
+- `.rate__label` (/pricing): gold capital labels sized to their column with
+  container units, so "PERFORMANCE FEES" just fits the gold line; 24px cap.
+- `#request-quote` has `scroll-margin-top`, so jumps stop below the header.
+
+## Checking your work
+
+- Always: `py tools/v2/build.py`, `py tools/verify.py`,
+  `node --check site-v2/assets/js/site.js`.
+- Screenshots: headless Edge
+  (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+  --headless=new --screenshot=... --window-size=W,H URL`). Phone widths
+  below about 500px render wrongly in a plain headless window; put the page
+  in an `<iframe width="390">` on a scratch page instead.
+- To show part of a page, copy the built page to the scratchpad, add
+  `<base href="http://localhost:8082/">`, and put test styles just before
+  `</head>` (earlier ones lose to site.css). Add
+  `--disable-web-security --user-data-dir=<scratch dir>` so fonts load.
+  Headings fade in on scroll, so a screenshot may catch them invisible.
+- To click things or measure them, drive Edge through its debugging port
+  with Python `websocket-client` (installed for the user; do not run with
+  `py -I`). Needs `--remote-allow-origins=http://127.0.0.1:<port>` and
+  `Page.enable` before navigating.
+- Pages that load JotForm can hang `--virtual-time-budget`; wrap the
+  command in `timeout 40`. **Never stop Edge with a broad command such as
+  `taskkill /IM msedge.exe`**: it can close the owner's own browser
+  windows. Stop only the test process.
 
 ## To put version 2.0 live
 
-1. Finish the remaining feedback, rebuild, and run the checks:
-   `py tools/v2/build.py`, `py tools/verify.py`, `node --check
-   site-v2/assets/js/site.js`.
+1. Finish the remaining feedback, rebuild, and run the checks above.
 2. Rebuild `deploy/reaganleonardmusic-v2.0.zip` from `site-v2/` (the zip in
    the repo is from 2026-09-14 and is stale). Keep
    `deploy/reaganleonardmusic-v1.1.zip` as the way back.
-3. Commit and push (the owner asks before every push; six commits are
-   already waiting). Tag the release `v2.0`.
+3. Commit and push (ask first; 37 commits are waiting as of 2026-10-22).
+   Tag the release `v2.0`.
 4. The owner uploads the zip in hPanel. Hostinger's File Manager will not
-   extract into `public_html` directly: he extracts into a temp folder, moves
-   the files, then deletes the temp folder and the zip. Watch for a leftover
+   extract into `public_html` directly: extract into a temp folder, move the
+   files, then delete the temp folder and the zip. Watch for a leftover
    `assets.NNNN` folder from the previous upload; it is safe to delete once
    the live CSS matches the new file.
 5. Delete the version 1.1 pages that no longer exist: `corporate.html`,
-   `more-videos.html`, `preferred-vendors.html`, `wedding-show-form.html`. The 2.0 `.htaccess`
-   redirects those addresses, so they must not sit there as real files.
+   `more-videos.html`, `preferred-vendors.html`, `wedding-show-form.html`.
+   The 2.0 `.htaccess` redirects those addresses, so they must not sit
+   there as real files.
 6. Purge the CDN cache in hPanel, then check the live site (all 17 pages,
-   the redirects, reviews.json, the version codes on the CSS and JS links).
+   the redirects, reviews.json, the version codes on the CSS and JS links,
+   a package button on /weddings filling in the form).
 7. Resubmit `/sitemap.xml` in Google Search Console (14 pages) and request
    indexing for the new pages: /about, /reviews, /service-area,
    /private-parties, /corporate-events, /asheville.
 8. `refresh-reviews.php` and `assets/data/reviews.json` are included in the
    2.0 build, so the reviews job keeps working. `reviews-config.json` sits
    one folder above `public_html` and must not be touched.
+
+## Positioning rules the owner set (apply to any new copy)
+
+Voice and one guitar only; never claim to sound like a band; no backing
+tracks; lead with "experienced and easy to work with"; receptions only when
+small; not a DJ; never promise to learn a song (1-2 free for weddings with
+notice, honest if it can't be done justice). Not a full-time musician, and
+that stays off the site. Personal details, numbers and preferences are in
+the memory file `user-reagan-leonard.md`.
 
 ## Reviews pipeline, in one paragraph
 
