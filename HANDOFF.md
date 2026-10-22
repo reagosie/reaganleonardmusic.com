@@ -169,7 +169,8 @@ Ask these when the relevant page comes up; none block launch on their own.
 2. Rebuild `deploy/reaganleonardmusic-v2.0.zip` from `site-v2/` (the zip in
    the repo is from 2026-09-14 and is stale). Keep
    `deploy/reaganleonardmusic-v1.1.zip` as the way back.
-3. Commit and push (ask first; 37 commits are waiting as of 2026-10-22).
+3. Commit and push (ask first; `git log --oneline origin/main..main` lists
+   what is waiting: 38 commits as of 2026-10-22).
    Tag the release `v2.0`.
 4. The owner uploads the zip in hPanel. Hostinger's File Manager will not
    extract into `public_html` directly: extract into a temp folder, move the
