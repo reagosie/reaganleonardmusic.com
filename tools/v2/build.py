@@ -81,6 +81,15 @@ FAQ = [
   "Yes. The song list includes a Christmas set alongside the regular catalogue, and December company parties and private holiday parties are a regular part of my calendar. Book early though!"),
 ]
 
+# A page's own wording for a shared answer, used only in that page's
+# question block. The FAQ page and every other page keep the answer above.
+FAQ_PAGE_ANSWERS = {
+ "/corporate-events": {
+  "cost": "With a few exceptions, performances start at $500. Most corporate events land between $500 and $3,000 depending on the length of the performance and travel. The full rates are on the <a href=\"/pricing\">pricing page</a>, and every quote is itemized before you commit.",
+  "length": "Up to 5 hours, with a 10-15 minute break for each hour played. Most of my performances are 2-3 hours, but shorter sets such as a one-hour cocktail hour are common.",
+ },
+}
+
 problems = []
 
 
@@ -336,10 +345,12 @@ def cta_band(title="Let's make your event the one people talk about.", sub="Chec
 </section>'''
 
 
-def faq_items(keys=None, open_first=False):
+def faq_items(keys=None, open_first=False, path=None):
     items = [f for f in FAQ if keys is None or f[0] in keys]
+    own = FAQ_PAGE_ANSWERS.get(path, {})
     out = []
     for i, (k, q, a) in enumerate(items):
+        a = own.get(k, a)
         out.append(f'<details class="faq__item" id="faq-{k}"{" open" if open_first and i == 0 else ""}><summary>{html.escape(q)}</summary><div class="faq__answer"><p>{a}</p></div></details>')
     return '<div class="faq">' + "".join(out) + "</div>"
 
@@ -530,7 +541,7 @@ def expand(body, path):
         if name == "video":
             return video_block(parts[0], parts[1] if len(parts) > 1 else "Video")
         if name == "faq":       # {{faq:key,key,key}}
-            return faq_items(parts[0].split(","))
+            return faq_items(parts[0].split(","), path=path)
         if name == "form_id":
             return form_section(parts[0], parts[1] if len(parts) > 1 else "Check my availability", parts[2] if len(parts) > 2 else None)
         if name == "cta_text":
