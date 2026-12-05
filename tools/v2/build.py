@@ -228,7 +228,7 @@ def genre_chips():
 
 GALLERY = [  # (base, variant, alt, tall?)
  ("ceremony-woods", "tall", "Reagan performing for an outdoor wedding ceremony in the woods", True),
- ("bench-boxwood-wide", "wide", "Reagan seated with his guitar beside a boxwood hedge", False),
+ ("bench-boxwood-wide", "wide", "Reagan seated with his guitar in front of white double doors", False),
  ("garden-ceremony-harp", "square", "Reagan performing at a garden wedding ceremony", False),
  ("stage-dark-venue", "tall", "Reagan performing on stage at a rustic indoor venue", True),
  ("guitar-garden-path", "square", "Reagan playing acoustic guitar on a garden path", False),
