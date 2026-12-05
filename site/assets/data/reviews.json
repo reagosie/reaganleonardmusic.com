@@ -67,6 +67,18 @@
  },
  "reviews": [
   {
+   "id": "john-c",
+   "source": "Google",
+   "name": "John C",
+   "stars": 5,
+   "when": "a day ago",
+   "date": "2026-12-04",
+   "text": "Excellent and professional performance! Our 50 attendees at our corporate event enjoyed Reagan’s compilation of oldies and Christmas songs was enjoyed tremendously. The venue owners even asked for his contact info for future events. Thank you for making our evening special. We will use you again!",
+   "role": "company Christmas party",
+   "url": "https://maps.google.com/?cid=10076934354409939073",
+   "added": "2026-12-05"
+  },
+  {
    "id": "gcm",
    "source": "Google",
    "name": "GCM",
