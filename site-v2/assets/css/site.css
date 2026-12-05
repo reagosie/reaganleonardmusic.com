@@ -53,6 +53,7 @@ strong { font-weight: 600; }
 .section--green .lede, .hero .lede { color: inherit; }
 .section-head { max-width: 760px; margin-bottom: clamp(32px, 5vw, 60px); }
 .section-head--center { margin-inline: auto; text-align: center; }
+.section-head--wide { max-width: none; }   /* heading on one line at laptop width */
 .section-head--center .lede { margin-inline: auto; }
 .section-head p:last-child { margin-bottom: 0; }
 .prose { max-width: 70ch; }

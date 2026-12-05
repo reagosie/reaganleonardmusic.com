@@ -517,7 +517,7 @@ def expand(body, path):
         "songs": groups, "song_chips": chips, "genre_chips": genre_chips(),
         "gallery": gallery_block(), "logos": logos_block(), "reviews_all": reviews_wall(),
         "form": form_section(), "cta": cta_band(), "phone": PHONE, "phone_tel": PHONE_TEL, "email": EMAIL,
-        "faq_all": faq_items(open_first=True),
+        "faq_all": faq_items(),
     }
     def repl(m):
         name, _, args = m.group(1).partition(":")

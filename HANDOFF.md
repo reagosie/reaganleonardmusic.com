@@ -59,6 +59,14 @@ A page can now use its own wording for a shared FAQ answer:
 length). /private-parties FAQ still mentions weddings in three answers;
 the owner did not ask to change them.
 
+FAQ answers (all 14 live in `FAQ` in build.py), checked against git
+history on 2026-12-05:
+- Owner's own wording (commit 29a8dc4): songs, equipment, length, breaks,
+  outdoor, ceremony, booking, solo, dj, holiday.
+- Only the first sentence is the owner's: cost ("With a few exceptions,
+  performances start at $500.").
+- Never edited by the owner (first-build wording): events, travel, toasts.
+
 Not yet reviewed: song-list,
 photos-videos, faq, contact, service-area, charlotte, asheville.
 
