@@ -52,7 +52,7 @@ SONG_CLAIM = f"{max(250, SONG_TOTAL // 50 * 50)}+"
 # structured data, and the short question blocks on other pages.
 FAQ = [
  ("cost", "How much does it cost to book Reagan Leonard Music?",
-  "With a few exceptions, performances start at $500. Wedding packages run $500 to $1,000, and most events land between $500 and $3,000 depending on the length of the performance and travel. The full rates are on the <a href=\"/pricing\">pricing page</a>, and every quote is itemized before you commit."),
+  "With a few exceptions, performances start at $500. Wedding packages run $500 to $1,000, and most events land between $500 and $3,000 depending on the length of the performance and travel. The full rates are on the <a href=\"/pricing\">pricing page</a>, and every quote is itemized before you commit to it."),
  ("events", "What kinds of events do you play?",
   "Weddings (ceremony, cocktail hour and reception), corporate events, and private parties such as rehearsal dinners, birthdays, anniversaries, engagement parties and holiday parties. If your event needs live acoustic music and the date is free, the answer is almost certainly yes."),
  ("songs", "Can you play our song?",
@@ -85,7 +85,7 @@ FAQ = [
 # question block. The FAQ page and every other page keep the answer above.
 FAQ_PAGE_ANSWERS = {
  "/corporate-events": {
-  "cost": "With a few exceptions, performances start at $500. Most corporate events land between $500 and $3,000 depending on the length of the performance and travel. The full rates are on the <a href=\"/pricing\">pricing page</a>, and every quote is itemized before you commit.",
+  "cost": "With a few exceptions, performances start at $500. Most corporate events land between $500 and $3,000 depending on the length of the performance and travel. The full rates are on the <a href=\"/pricing\">pricing page</a>, and every quote is itemized before you commit to it.",
   "length": "Up to 5 hours, with a 10-15 minute break for each hour played. Most of my performances are 2-3 hours, but shorter sets such as a one-hour cocktail hour are common.",
  },
 }
