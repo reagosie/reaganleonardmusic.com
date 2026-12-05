@@ -49,15 +49,17 @@ Finish the owner's page-by-page feedback on version 2.0, then put 2.0 live.
 
 ## Review progress
 
-Done: **home, welcome, weddings, pricing, 404, thank-you.**
+Done: **home, welcome, weddings, pricing, 404, thank-you, corporate-events,
+private-parties, about.**
 /wedding-show-form was deleted at the owner's request (redirects to /welcome).
 
-**In progress: corporate-events.** Applied so far: owner's wording for the
-intro and the solo-musician paragraph, "people's conversations", the list
-of event types, "December dates go fast, so book early!", "My own sound
-system." The owner had not said the page was finished.
+**In progress: reviews.**
+A page can now use its own wording for a shared FAQ answer:
+`FAQ_PAGE_ANSWERS` in build.py (used by /corporate-events for cost and
+length). /private-parties FAQ still mentions weddings in three answers;
+the owner did not ask to change them.
 
-Not yet reviewed: private-parties, about, reviews, song-list,
+Not yet reviewed: song-list,
 photos-videos, faq, contact, service-area, charlotte, asheville.
 
 Site-wide changes already made (owner's decisions; keep them):
@@ -113,11 +115,16 @@ Ask these when the relevant page comes up; none block launch on their own.
 
 ## Other open items
 
-1. **The reviews cron job may not be running.** The live
-   `assets/data/reviews.json` was last written 2026-09-23 by hand. The
-   monthly job should have rewritten it on 2026-10-01. The owner was asked
-   to check hPanel → Advanced → Cron Jobs (command, schedule, last run, any
-   email output); no answer yet.
+1. **The reviews cron job was fixed on 2026-12-05.** Its command was
+   missing `public_html/`. In hPanel's PHP mode the field holds only
+   `domains/reaganleonardmusic.com/public_html/refresh-reviews.php`
+   (hPanel adds `/usr/bin/php /home/u267225798/`). Schedule `32 3 1 * *`.
+   First run: OK, count 33. Google's API returns only 5 "most relevant"
+   reviews, so new reviews are added by hand in `site/assets/data/reviews.json`
+   (John C, 2026-12-04, added that way). `tools/scrape-google-reviews.py`
+   reads the count but only 5 cards (scrolling and sort-by-newest fail in
+   headless Chrome). Six v2 pages now use `{{review_count}}` instead of a
+   typed "32".
 2. **Version 1.1 still says 248 songs.** Moot once 2.0 is live.
 
 ## Things built this round worth knowing
