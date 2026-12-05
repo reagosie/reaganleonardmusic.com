@@ -303,9 +303,9 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .songs__clear:hover { background: var(--gold); color: var(--ink); }
 .songs__clear[hidden] { display: none; }
 .songs__count { font-weight: 600; color: var(--muted); white-space: nowrap; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-.chip { padding: 9px 15px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font: 600 13px/1 var(--font-body); color: var(--green); text-decoration: none; }
-.chip span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.chip { padding: 13px 22px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font: 600 16px/1 var(--font-body); color: var(--green); text-decoration: none; }
+.chip span { color: var(--muted); font-weight: 500; margin-left: 6px; }
 .chip { cursor: pointer; }
 .chip:hover { border-color: var(--green); }
 .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
@@ -317,8 +317,8 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .songs__group h2 { font-size: 30px; margin-bottom: 14px; display: flex; align-items: baseline; gap: 12px; }
 .songs__group h2 small { font: 500 13px var(--font-body); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
 .songs__list { list-style: none; margin: 0; padding: 0; columns: 2 320px; column-gap: 48px; }
-.songs__list li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 16px; }
-.songs__list li span { color: var(--muted); }
+.songs__list li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 17px; font-weight: 500; color: var(--ink); }
+.songs__list li span { color: #45483F; font-weight: 400; }   /* darker than --muted, for contrast on cream */
 .songs__empty { display: none; margin-top: 32px; padding: 24px 28px; background: var(--white); border-radius: var(--radius-sm); }
 .songs--empty .songs__empty { display: block; }
 .genre-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
