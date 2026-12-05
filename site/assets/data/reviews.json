@@ -4,14 +4,14 @@
   "featured = which review ids each page shows, in order. excerpt = shortened quote (use … for cuts, never change words). role = what the event was, shown after the name.",
   "The pages contain a static copy of the featured quotes (run py tools/render-reviews.py after editing this file); site.js replaces it with this file's contents when the page loads."
  ],
- "updated": "2026-09-14",
+ "updated": "2026-12-05",
  "google": {
   "placeId": "ChIJxToXfm6xe2QRgeCIy2d22Is",
   "url": "https://maps.google.com/?cid=10076934354409939073",
   "rating": 5.0,
-  "count": 32,
-  "fetched": "2026-09-11",
-  "fetchedBy": "Maps listing scan"
+  "count": 33,
+  "fetched": "2026-12-05",
+  "fetchedBy": "scrape-google-reviews.py"
  },
  "featured": {
   "index": [
@@ -71,7 +71,7 @@
    "source": "Google",
    "name": "GCM",
    "stars": 5,
-   "when": "3 months ago",
+   "when": "6 months ago",
    "date": "",
    "text": "We hired Reagan to sing at our Annual Meals on Wheels Valentine's Gala this past February. He brought a smooth, warm, and classy feel to the atmosphere, which was perfect for the evening as we wanted a romantic and intimate environment. When planning events, we always try to find live, local talent to service our events, and Reagan delivered! We selected songs from a list he provided, which included a wide variety of style and genre, yet his own personal style blended them all together effortlessly. We got many compliments on the music, and Reagan was a joy to work with! Highly recommend for any occasion.",
    "role": "Meals on Wheels Valentine's Gala",
@@ -83,7 +83,7 @@
    "source": "Google",
    "name": "Robin Perry",
    "stars": 5,
-   "when": "3 months ago",
+   "when": "6 months ago",
    "date": "",
    "text": "Reagan played music at my son’s rehearsal dinner welcome party and did a wonderful job! He was very professional to deal with and offers an extensive song list. I highly recommend Reagan!!",
    "role": "rehearsal dinner welcome party",
