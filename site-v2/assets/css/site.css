@@ -294,6 +294,9 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .included li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-deep); font-weight: 700; }
 
 /* ---------- songs ---------- */
+.songs-page { padding-top: calc(var(--header-h) + clamp(36px, 5vw, 64px)); }   /* no photo at the top: room for the fixed header */
+.songs__title { font-size: clamp(38px, 5vw, 56px); margin-bottom: 14px; }
+.songs__lede { margin-bottom: clamp(24px, 3vw, 36px); }
 .songs__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 20px; }
 .songs__searchbox { position: relative; flex: 1 1 320px; display: flex; }
 .songs__search { flex: 1 1 auto; width: 100%; padding: 16px 56px 16px 22px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); font: 16px var(--font-body); color: var(--ink); }
