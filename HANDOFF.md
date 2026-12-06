@@ -49,8 +49,13 @@ Finish the owner's page-by-page feedback on version 2.0, then put 2.0 live.
 
 ## Review progress
 
-Done: **home, welcome, weddings, pricing, 404, thank-you, corporate-events,
-private-parties, about, reviews, song-list, photos-videos, faq, contact.**
+Done: **every page** (service-area, charlotte and asheville finished on
+2026-12-05). Travel prices on /service-area and the home "Where I play"
+cards now follow the rule (first hour of round trip free, then $100/hour).
+Charlotte is "About 1 hour 45 minutes" there, but the owner chose to keep
+"Ninety minutes up I-85" on /charlotte itself. /charlotte reviews are from
+real Charlotte gigs (Halpern, Pilette, Leighanne Howard); no review was
+found for Hunter Farm.
 /wedding-show-form was deleted at the owner's request (redirects to /welcome).
 
 A page can now use its own wording for a shared FAQ answer:
@@ -66,9 +71,9 @@ history on 2026-12-05:
   performances start at $500.").
 - Never edited by the owner (first-build wording): events, travel, toasts.
 
-Not yet reviewed: **service-area, charlotte, asheville.** Then launch
-(see "To put version 2.0 live"). The owner said on 2026-11-24 they want
-to go live as soon as the review is finished.
+Review finished. Next: launch (see "To put version 2.0 live"). The zip
+`deploy/reaganleonardmusic-v2.0.zip` was rebuilt on 2026-12-05 (448 files,
+83 MB); rebuild it again if anything changes before upload.
 
 Site-wide changes already made (owner's decisions; keep them):
 
@@ -97,14 +102,11 @@ Site-wide changes already made (owner's decisions; keep them):
 
 Ask these when the relevant page comes up; none block launch on their own.
 
-1. /asheville: "Most of my ceremonies are outside." This was inferred in
-   the first build, not stated by the owner. True?
+1. (Answered 2026-12-05: now "Many of my ceremonies are outside.")
 2. /pricing "What every booking comes with": "A planning call and a set
    list built around your requests". The booking steps now say a call
    happens only if necessary. Keep or reword?
-3. Charlotte drive time: home "Where I play" card and /service-area say
-   "About 90 minutes"; the /pricing example uses 3.5 hours round trip
-   (about 1 h 45 each way). Change to "About 90 minutes to 2 hours"?
+3. (Answered 2026-12-05: 1 hour 45 minutes, except on /charlotte.)
 4. FAQ "holiday" answer says "Book early; December dates go first." The
    corporate page now says "December dates go fast, so book early!" Match?
 5. Booking section intro says "a detailed quote"; step 3 says "an itemized
@@ -123,9 +125,7 @@ Ask these when the relevant page comes up; none block launch on their own.
     "28 SONGS" label wraps. Change?
 12. /photos-videos: put the small gold line above the heading back? Keep
     the heading on green, or move it to cream?
-13. The other facts inferred in the first build (CHANGELOG, "Facts I
-    inferred"): travel estimates per region on /service-area, "a signed
-    booking holds the date". Check them when those pages are reviewed.
+13. (Answered 2026-12-05: travel estimates fixed on /service-area.)
 
 ## Other open items
 
