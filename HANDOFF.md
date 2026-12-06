@@ -50,10 +50,9 @@ Finish the owner's page-by-page feedback on version 2.0, then put 2.0 live.
 ## Review progress
 
 Done: **home, welcome, weddings, pricing, 404, thank-you, corporate-events,
-private-parties, about.**
+private-parties, about, reviews, song-list, photos-videos, faq, contact.**
 /wedding-show-form was deleted at the owner's request (redirects to /welcome).
 
-**In progress: reviews.**
 A page can now use its own wording for a shared FAQ answer:
 `FAQ_PAGE_ANSWERS` in build.py (used by /corporate-events for cost and
 length). /private-parties FAQ still mentions weddings in three answers;
@@ -67,8 +66,7 @@ history on 2026-12-05:
   performances start at $500.").
 - Never edited by the owner (first-build wording): events, travel, toasts.
 
-Not yet reviewed: song-list,
-photos-videos, faq, contact, service-area, charlotte, asheville.
+Not yet reviewed: service-area, charlotte, asheville.
 
 Site-wide changes already made (owner's decisions; keep them):
 
