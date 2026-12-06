@@ -130,7 +130,7 @@ strong { font-weight: 600; }
 .hero__title--wide { max-width: 24ch; }   /* /faq: two lines on a laptop instead of three */
 /* /faq: less space above and below the heading and between questions, so more questions show on the first screen */
 .hero--compact { min-height: 0; }
-.hero--compact .hero__inner { padding: calc(var(--header-h) + clamp(32px, 6vh, 64px)) 0 clamp(28px, 4vh, 44px); }
+.hero--compact .hero__inner { padding: calc(var(--header-h) + clamp(52px, 6vh + 20px, 84px)) 0 clamp(28px, 4vh, 44px); }
 .section.faq-page { padding-top: clamp(16px, 2.5vw, 32px); }   /* ".section" in front: the general section spacing rule comes later in this file */
 .faq-page .faq__item summary { padding-block: 16px; }
 .faq-page .faq__item summary::after { top: 10px; }
