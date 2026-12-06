@@ -1,4 +1,4 @@
-# Where this project stands (updated 2026-10-22)
+# Where this project stands (updated 2026-12-05)
 
 A short briefing so a new Claude Code session can pick up without re-reading
 everything. Longer detail: README.md (how to edit and build), CHANGELOG.md
@@ -66,7 +66,9 @@ history on 2026-12-05:
   performances start at $500.").
 - Never edited by the owner (first-build wording): events, travel, toasts.
 
-Not yet reviewed: service-area, charlotte, asheville.
+Not yet reviewed: **service-area, charlotte, asheville.** Then launch
+(see "To put version 2.0 live"). The owner said on 2026-11-24 they want
+to go live as soon as the review is finished.
 
 Site-wide changes already made (owner's decisions; keep them):
 
@@ -115,7 +117,13 @@ Ask these when the relevant page comes up; none block launch on their own.
    the 280px width cap. Raise it?
 9. /welcome shares the tighter section spacing although it was approved
    before that change. Owner has not objected.
-10. The other facts inferred in the first build (CHANGELOG, "Facts I
+10. /private-parties: the rehearsal dinner card says $750, and three FAQ
+    answers on that page mention weddings. Keep?
+11. /song-list on phones: genre buttons could be smaller, and the
+    "28 SONGS" label wraps. Change?
+12. /photos-videos: put the small gold line above the heading back? Keep
+    the heading on green, or move it to cream?
+13. The other facts inferred in the first build (CHANGELOG, "Facts I
     inferred"): travel estimates per region on /service-area, "a signed
     booking holds the date". Check them when those pages are reviewed.
 
@@ -152,6 +160,16 @@ Ask these when the relevant page comes up; none block launch on their own.
 - `.rate__label` (/pricing): gold capital labels sized to their column with
   container units, so "PERFORMANCE FEES" just fits the gold line; 24px cap.
 - `#request-quote` has `scroll-margin-top`, so jumps stop below the header.
+- `.page-top` (/photos-videos) and `.songs-page` (/song-list): no photo; a
+  solid green header (`no-hero`) and the heading on the page itself.
+- `.hero--compact` (/faq): shorter photo area. The owner tuned it by eye:
+  20px extra top padding so the menu sits on their forehead, and the photo
+  at `50% calc(35% + 10px)`. Do not change it without asking.
+- `.contact-lines a` (the email link beside every form) shrinks on phones.
+  Before this fix, every page with the form could slide sideways at 390px.
+  Re-check at 360px after changing anything beside the form.
+- Headless Edge screenshots: run from PowerShell (`Start-Process ...
+  -PassThru` then `.WaitForExit()`). From Bash, Edge exits but saves no file.
 
 ## Checking your work
 
@@ -183,7 +201,7 @@ Ask these when the relevant page comes up; none block launch on their own.
    the repo is from 2026-09-14 and is stale). Keep
    `deploy/reaganleonardmusic-v1.1.zip` as the way back.
 3. Commit and push (ask first; `git log --oneline origin/main..main` lists
-   what is waiting: 38 commits as of 2026-10-22).
+   what is waiting: 64 commits as of 2026-12-05).
    Tag the release `v2.0`.
 4. The owner uploads the zip in hPanel. Hostinger's File Manager will not
    extract into `public_html` directly: extract into a temp folder, move the
